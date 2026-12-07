@@ -1,0 +1,1 @@
+Security gate passed: render sinks, dynamic URLs and committed secrets.

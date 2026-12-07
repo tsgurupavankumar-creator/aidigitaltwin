@@ -1,0 +1,43 @@
+warn The configuration property `package.json#prisma` is deprecated and will be removed in Prisma 7. Please migrate to a Prisma config file (e.g., `prisma.config.ts`).
+For more information, see: https://pris.ly/prisma-config
+
+Loaded Prisma config from ../../harness/prisma.config.ts.
+
+warn The Prisma config file in ../../harness/prisma.config.ts overrides the deprecated `package.json#prisma` property in package.json.
+  For more information, see: https://pris.ly/prisma-config
+
+Prisma config detected, skipping environment variable loading.
+Prisma schema loaded from prisma/schema.prisma
+Datasource "db": PostgreSQL database "academic_twin_acceptance", schema "public" using driver adapter "@prisma/adapter-pg"
+
+WARNING: Your schema specifies the following datasource properties but you are using a Driver Adapter via prisma.config.ts:
+- url
+
+The values from your schema will NOT be used!
+
+We recommend you to remove those properties from your schema to avoid confusion if you are only using driver adapters.
+
+8 migrations found in prisma/migrations
+
+
+The following migration(s) have been applied:
+
+migrations/
+  └─ 20260913034220_init/
+    └─ migration.sql
+  └─ 20261025120000_twin_snapshots/
+    └─ migration.sql
+  └─ 20261028120000_final_fixes/
+    └─ migration.sql
+  └─ 20261103120000_add_syllabus_langgraph_support/
+    └─ migration.sql
+  └─ 20261105183000_add_tiered_practice_system/
+    └─ migration.sql
+  └─ 20261106043000_hybrid_prerequisite_proposals/
+    └─ migration.sql
+  └─ 20261206102000_dynamic_learning_engine/
+    └─ migration.sql
+  └─ 20261207120000_rename_legacy_prerequisite_index/
+    └─ migration.sql
+      
+All migrations have been successfully applied.

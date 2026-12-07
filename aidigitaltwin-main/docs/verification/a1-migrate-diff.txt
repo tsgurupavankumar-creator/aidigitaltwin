@@ -1,0 +1,19 @@
+# A1 evidence — 2026-12-07T12:26:47Z
+## Before the fix (migrations → schema.prisma diff)
+ALTER INDEX "prerequisite_proposals_syllabusId_targetTopicId_requiredTopicId" RENAME TO "prerequisite_proposals_syllabusId_targetTopicId_requiredTop_key";
+
+## After adding 20261207120000_rename_legacy_prerequisite_index
+$ npx prisma migrate diff --from-migrations prisma/migrations --to-schema-datamodel prisma/schema.prisma --script
+-- This is an empty migration.
+
+$ ... --exit-code  →  exit 0 (0 = no difference)
+
+## Fresh database
+20260913034220_init  applied
+20261025120000_twin_snapshots  applied
+20261028120000_final_fixes  applied
+20261103120000_add_syllabus_langgraph_support  applied
+20261105183000_add_tiered_practice_system  applied
+20261106043000_hybrid_prerequisite_proposals  applied
+20261206102000_dynamic_learning_engine  applied
+20261207120000_rename_legacy_prerequisite_index  applied

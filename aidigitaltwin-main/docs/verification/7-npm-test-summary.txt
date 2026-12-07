@@ -1,0 +1,643 @@
+# Subtest: no session -> 401, and inactive account -> 401
+ok 1 - no session -> 401, and inactive account -> 401
+# Subtest: a student can read their own logs but not another student's
+ok 2 - a student can read their own logs but not another student's
+# Subtest: THE BUG: a faculty member NOT teaching this student is refused (403) and no logs are read
+ok 3 - THE BUG: a faculty member NOT teaching this student is refused (403) and no logs are read
+# Subtest: a faculty member can read logs of a student enrolled in their own course
+ok 4 - a faculty member can read logs of a student enrolled in their own course
+# Subtest: a faculty account with no Faculty profile row is refused
+ok 5 - a faculty account with no Faculty profile row is refused
+# Subtest: an admin can read any student's logs
+ok 6 - an admin can read any student's logs
+# Subtest: oversized API bodies are refused before any route reads them
+ok 7 - oversized API bodies are refused before any route reads them
+# Subtest: breadcrumb never shows database ids
+ok 8 - breadcrumb never shows database ids
+# Subtest: an account with a temporary password is blocked from every role-protected API until it sets its own
+ok 9 - an account with a temporary password is blocked from every role-protected API until it sets its own
+# Subtest: change password: wrong current, weak new, or same password are refused
+ok 10 - change password: wrong current, weak new, or same password are refused
+# Subtest: change password: success clears the flag and signs out every OTHER session, keeping this one
+ok 11 - change password: success clears the flag and signs out every OTHER session, keeping this one
+# Subtest: change password requires being signed in
+ok 12 - change password requires being signed in
+# Subtest: routes that check the session directly also refuse an account that must change its password
+ok 13 - routes that check the session directly also refuse an account that must change its password
+# Subtest: analytics: real averages, at-risk share, intervention completion and weekly trend
+ok 14 - analytics: real averages, at-risk share, intervention completion and weekly trend
+# Subtest: analytics with no data: every number is null, never an invented default
+ok 15 - analytics with no data: every number is null, never an invented default
+# Subtest: attendance rule: flagged when the current rate is below 75%, dated at the start of the CURRENT streak
+ok 16 - attendance rule: flagged when the current rate is below 75%, dated at the start of the CURRENT streak
+# Subtest: attendance rule: a student who dipped and RECOVERED is not flagged
+ok 17 - attendance rule: a student who dipped and RECOVERED is not flagged
+# Subtest: attendance rule: exactly 75% is not flagged, and no records means not flagged
+ok 18 - attendance rule: exactly 75% is not flagged, and no records means not flagged
+# Subtest: LATE counts as present
+ok 19 - LATE counts as present
+# Subtest: quiz rule: last quiz < 50 flags; dated at the first quiz of the consecutive low run
+ok 20 - quiz rule: last quiz < 50 flags; dated at the first quiz of the consecutive low run
+# Subtest: quiz rule: a low quiz followed by a good one is not flagged (only the LAST quiz counts)
+ok 21 - quiz rule: a low quiz followed by a good one is not flagged (only the LAST quiz counts)
+# Subtest: missed assignments: needs 2; dated at the 2nd missed due date; submitted ones do not count
+ok 22 - missed assignments: needs 2; dated at the 2nd missed due date; submitted ones do not count
+# Subtest: rule flag date is the EARLIEST of the triggered conditions
+ok 23 - rule flag date is the EARLIEST of the triggered conditions
+# Subtest: AI flag uses the LATEST assessment and the start of its current HIGH/CRITICAL streak
+ok 24 - AI flag uses the LATEST assessment and the start of its current HIGH/CRITICAL streak
+# Subtest: assessments are ordered by time, not by array position
+ok 25 - assessments are ordered by time, not by array position
+# Subtest: ground-truth proxy: avg mastery < 70 is struggling; NO mastery data means no ground truth (null)
+ok 26 - ground-truth proxy: avg mastery < 70 is struggling; NO mastery data means no ground truth (null)
+# Subtest: confusion + precision/recall/FPR match a hand-computed example
+ok 27 - confusion + precision/recall/FPR match a hand-computed example
+# Subtest: undefined ratios are null, never 0 or invented
+ok 28 - undefined ratios are null, never 0 or invented
+# Subtest: report: excludes students without ground truth and says so; early detection sign and units are right
+ok 29 - report: excludes students without ground truth and says so; early detection sign and units are right
+# Subtest: report: with nobody flagged by both, early detection is null with an explanation (not a number)
+ok 30 - report: with nobody flagged by both, early detection is null with an explanation (not a number)
+# Subtest: report: unmeasured metrics are null with reasons, and the circularity caveat is present
+ok 31 - report: unmeasured metrics are null with reasons, and the circularity caveat is present
+# Subtest: cycle check: direct, indirect and self-loops are refused; a normal chain is fine
+ok 32 - cycle check: direct, indirect and self-loops are refused; a normal chain is fine
+# Subtest: create, edit and list: topic created once, prerequisites stored, cycles refused through the service
+ok 33 - create, edit and list: topic created once, prerequisites stored, cycles refused through the service
+# Subtest: delete refuses a concept used by quiz questions or student mastery (it would erase them)
+ok 34 - delete refuses a concept used by quiz questions or student mastery (it would erase them)
+# Subtest: CSV import: forward references work; bad rows are refused before anything is written
+ok 35 - CSV import: forward references work; bad rows are refused before anything is written
+# Subtest: readCsrfToken finds the cookie among others and handles absence
+ok 36 - readCsrfToken finds the cookie among others and handles absence
+# Subtest: safe methods pass through untouched (no header, no token request)
+ok 37 - safe methods pass through untouched (no header, no token request)
+# Subtest: POST with a cookie present gets the matching header
+ok 38 - POST with a cookie present gets the matching header
+# Subtest: missing cookie triggers one token fetch, then the request carries it
+ok 39 - missing cookie triggers one token fetch, then the request carries it
+# Subtest: concurrent mutating requests share a single token refresh
+ok 40 - concurrent mutating requests share a single token refresh
+# Subtest: DELETE, PATCH and PUT are covered, not just POST
+ok 41 - DELETE, PATCH and PUT are covered, not just POST
+# Subtest: the token is never sent cross-origin or to non-API paths
+ok 42 - the token is never sent cross-origin or to non-API paths
+# Subtest: existing headers are preserved when the token is added
+ok 43 - existing headers are preserved when the token is added
+# Subtest: a Request object input is handled
+ok 44 - a Request object input is handled
+# Subtest: a stale token is refreshed and the request retried exactly once
+ok 45 - a stale token is refreshed and the request retried exactly once
+# Subtest: a persistent CSRF rejection does not loop: one retry, then the 403 is returned
+ok 46 - a persistent CSRF rejection does not loop: one retry, then the 403 is returned
+# Subtest: an unrelated 403 is NOT retried
+ok 47 - an unrelated 403 is NOT retried
+# Subtest: a streaming body is never retried (it cannot be replayed)
+ok 48 - a streaming body is never retried (it cannot be replayed)
+# Subtest: a server-issued token passes when cookie and header match
+ok 49 - a server-issued token passes when cookie and header match
+# Subtest: THE GAP: a made-up matching cookie+header pair is now REJECTED (it used to be accepted)
+ok 50 - THE GAP: a made-up matching cookie+header pair is now REJECTED (it used to be accepted)
+# Subtest: mismatch, missing cookie, missing header and tampering are all rejected
+ok 51 - mismatch, missing cookie, missing header and tampering are all rejected
+# Subtest: a token signed with a DIFFERENT secret is rejected (and a missing secret fails closed)
+ok 52 - a token signed with a DIFFERENT secret is rejected (and a missing secret fails closed)
+# Subtest: CSRF_ENABLED=false still disables the check (existing behaviour)
+ok 53 - CSRF_ENABLED=false still disables the check (existing behaviour)
+# Subtest: generateCsrfToken sets the same value in the cookie that verify accepts; the client reads it intact
+ok 54 - generateCsrfToken sets the same value in the cookie that verify accepts; the client reads it intact
+# Subtest: a due date is the end of that day in India, not UTC
+ok 55 - a due date is the end of that day in India, not UTC
+# Subtest: the offset is configurable
+ok 56 - the offset is configurable
+# Subtest: 12 REAL DB: COLD_START — a new student starts and submits; answered concepts get evidence, untouched stay NOT_ASSESSED
+ok 57 - 12 REAL DB: COLD_START — a new student starts and submits; answered concepts get evidence, untouched stay NOT_ASSESSED
+# Subtest: 13 REAL DB: STALE_REFRESH — only stale concepts are re-asked, and answers update only those
+ok 58 - 13 REAL DB: STALE_REFRESH — only stale concepts are re-asked, and answers update only those
+# Subtest: 13b REAL DB: an older event projected late does not move lastActivityAt backwards (no false staleness)
+ok 59 - 13b REAL DB: an older event projected late does not move lastActivityAt backwards (no false staleness)
+# Subtest: 01 new student has no fabricated graph mastery and all concepts are not assessed
+ok 60 - 01 new student has no fabricated graph mastery and all concepts are not assessed
+# Subtest: 02 syllabus stable keys map unchanged nodes across versions
+ok 61 - 02 syllabus stable keys map unchanged nodes across versions
+# Subtest: 03 opening a topic starts activity but does not grant mastery
+ok 62 - 03 opening a topic starts activity but does not grant mastery
+# Subtest: 04 a failed quiz yields a low mastery assessment state
+ok 63 - 04 a failed quiz yields a low mastery assessment state
+# Subtest: 05 improvement after remediation increases mastery and confidence
+ok 64 - 05 improvement after remediation increases mastery and confidence
+# Subtest: 06 recent failures can regress earlier mastered evidence
+ok 65 - 06 recent failures can regress earlier mastered evidence
+# Subtest: 07 HEADLINE: two students on the same DBMS syllabus get different graph JSON and recommendations
+ok 66 - 07 HEADLINE: two students on the same DBMS syllabus get different graph JSON and recommendations
+# Subtest: 08 syllabus migration preserves matching rows and marks removed nodes orphaned
+ok 67 - 08 syllabus migration preserves matching rows and marks removed nodes orphaned
+# Subtest: 09 faculty twin access rejects a student outside faculty-owned enrollment
+ok 68 - 09 faculty twin access rejects a student outside faculty-owned enrollment
+# Subtest: 10 a weak prerequisite drives recommendation to the prerequisite concept
+ok 69 - 10 a weak prerequisite drives recommendation to the prerequisite concept
+# Subtest: 11 event idempotency key is deterministic for the same source and node
+ok 70 - 11 event idempotency key is deterministic for the same source and node
+# Subtest: 12 cold-start diagnostic selects course topics and leaves untouched concepts unassessed
+ok 71 - 12 cold-start diagnostic selects course topics and leaves untouched concepts unassessed
+# Subtest: 13 stale refresh targets only stale or decayed evidence nodes
+ok 72 - 13 stale refresh targets only stale or decayed evidence nodes
+# Subtest: 14 hard correct evidence raises confidence but does not inflate mastery or bypass breadth
+ok 73 - 14 hard correct evidence raises confidence but does not inflate mastery or bypass breadth
+# Subtest: 15 mastery weights recent evidence above old evidence
+ok 74 - 15 mastery weights recent evidence above old evidence
+# Subtest: 16 attempt saturation caps same-day evidence and prevents mastery inflation
+ok 75 - 16 attempt saturation caps same-day evidence and prevents mastery inflation
+# Subtest: 17 prerequisite isolation targets the weak prerequisite, not its mastered chapter
+ok 76 - 17 prerequisite isolation targets the weak prerequisite, not its mastered chapter
+# Subtest: 18 every recommendation has a reason and non-empty evidence-based explanation
+ok 77 - 18 every recommendation has a reason and non-empty evidence-based explanation
+# Subtest: 19 concept detail resource presentation sanitizes URLs and has an explicit empty state
+ok 78 - 19 concept detail resource presentation sanitizes URLs and has an explicit empty state
+# Subtest: 20 event retry backoff is bounded and replay exhaustion dead-letters
+ok 79 - 20 event retry backoff is bounded and replay exhaustion dead-letters
+# Subtest: 21 AI tutor questions do not affect mastery
+ok 80 - 21 AI tutor questions do not affect mastery
+# Subtest: 22 URL validation and HTML escaping use separate output-safe helpers
+ok 81 - 22 URL validation and HTML escaping use separate output-safe helpers
+# Subtest: 22A MessageBubble renders untrusted script as escaped text
+ok 82 - 22A MessageBubble renders untrusted script as escaped text
+# Subtest: 22B MessageBubble: every injection payload is inert text, for both roles, including inside **bold** and `code`
+ok 83 - 22B MessageBubble: every injection payload is inert text, for both roles, including inside **bold** and `code`
+# Subtest: 22C MessageBubble: legitimate tutor formatting still renders (bold, code, bullets, line breaks, long text)
+ok 84 - 22C MessageBubble: legitimate tutor formatting still renders (bold, code, bullets, line breaks, long text)
+# Subtest: env:backup keeps the copy in the user profile only, never inside the project folder
+ok 85 - env:backup keeps the copy in the user profile only, never inside the project folder
+# Subtest: env:restore restores a missing .env from the profile backup and never overwrites an existing one
+ok 86 - env:restore restores a missing .env from the profile backup and never overwrites an existing one
+# Subtest: env:backup refuses an empty .env (does not wipe a good backup)
+ok 87 - env:backup refuses an empty .env (does not wipe a good backup)
+# {"drained":0,"failed":0,"deadLettered":0,"batchMs":2}
+# Subtest: 20 REAL DB: five failed drains dead-letter event, create exactly one Alert, sixth is no-op
+ok 88 - 20 REAL DB: five failed drains dead-letter event, create exactly one Alert, sixth is no-op
+# {"drained":0,"failed":0,"deadLettered":0,"batchMs":60}
+# Subtest: 20b REAL DB: concurrent drainers (inline + internal endpoint) on the last retry count once and raise ONE Alert
+ok 89 - 20b REAL DB: concurrent drainers (inline + internal endpoint) on the last retry count once and raise ONE Alert
+# Subtest: 20c REAL DB: the internal drain endpoint refuses requests without the service token
+ok 90 - 20c REAL DB: the internal drain endpoint refuses requests without the service token
+# Subtest: A7 REAL DB: a TOPIC_OPEN event is projected at most once across repeated bounded drains
+ok 91 - A7 REAL DB: a TOPIC_OPEN event is projected at most once across repeated bounded drains
+# Subtest: A7 REAL DB: each GET /api/student/twin/syllabus projects at most ONE pending event, the caller's own first
+ok 92 - A7 REAL DB: each GET /api/student/twin/syllabus projects at most ONE pending event, the caller's own first
+# Subtest: A7 REAL DB: concurrent requests never project the same event twice
+ok 93 - A7 REAL DB: concurrent requests never project the same event twice
+# Subtest: A7 REAL DB: a failing event never breaks the read and is retried only after its backoff
+ok 94 - A7 REAL DB: a failing event never breaks the read and is retried only after its backoff
+# Subtest: 09 faculty twin endpoint returns 403 when student is outside faculty-owned enrollment
+ok 95 - 09 faculty twin endpoint returns 403 when student is outside faculty-owned enrollment
+# Subtest: 09 faculty twin endpoint rejects non-faculty roles with 403
+ok 96 - 09 faculty twin endpoint rejects non-faculty roles with 403
+# Subtest: 09 faculty syllabus endpoint returns 403 when student is outside faculty-owned enrollment
+ok 97 - 09 faculty syllabus endpoint returns 403 when student is outside faculty-owned enrollment
+# Subtest: 09 faculty syllabus endpoint rejects non-faculty roles with 403
+ok 98 - 09 faculty syllabus endpoint rejects non-faculty roles with 403
+# Subtest: 10-point grade: the range comes from the real 80% mark range; no data shows a dash, never a made-up number
+ok 99 - 10-point grade: the range comes from the real 80% mark range; no data shows a dash, never a made-up number
+# Subtest: isUsableSecret: refuses the published .env.example placeholder
+ok 100 - isUsableSecret: refuses the published .env.example placeholder
+# Subtest: isUsableSecret: refuses missing, short and obvious placeholder secrets
+ok 101 - isUsableSecret: refuses missing, short and obvious placeholder secrets
+# Subtest: isUsableSecret: accepts a real random secret
+ok 102 - isUsableSecret: accepts a real random secret
+# Subtest: the server refuses to start with the placeholder secret
+ok 103 - the server refuses to start with the placeholder secret
+# Subtest: .env.example no longer ships a usable secret
+ok 104 - .env.example no longer ships a usable secret
+# Subtest: every token is unique: two sign-ins by the same user in the same second get different tokens
+ok 105 - every token is unique: two sign-ins by the same user in the same second get different tokens
+# Subtest: learning features match training: mean of all scores, missing averages filled from it, history features
+ok 106 - learning features match training: mean of all scores, missing averages filled from it, history features
+# Subtest: no quizzes: quiz average is the overall mean, never 0; no scored work at all: null
+ok 107 - no quizzes: quiz average is the overall mean, never 0; no scored work at all: null
+# Subtest: early-warning features: excused lectures ignored; nothing scored yet is null, not 0
+ok 108 - early-warning features: excused lectures ignored; nothing scored yet is null, not 0
+# Subtest: summarizeWork: late = handed in after due; missed = past due with nothing handed in (drafts do not count)
+ok 109 - summarizeWork: late = handed in after due; missed = past due with nothing handed in (drafts do not count)
+# Subtest: version 6 inputs: class-relative marks, next item type, lecture presence (excused ignored)
+ok 110 - version 6 inputs: class-relative marks, next item type, lecture presence (excused ignored)
+# Subtest: no class data or attendance: those inputs are null (unknown), never 0
+ok 111 - no class data or attendance: those inputs are null (unknown), never 0
+# Subtest: fairness inputs: presence vs class on the same lectures, marks vs class; days since last scored work
+ok 112 - fairness inputs: presence vs class on the same lectures, marks vs class; days since last scored work
+# Subtest: difficulty raises informational weight but does not replace correctness
+ok 113 - difficulty raises informational weight but does not replace correctness
+# Subtest: recency lowers old evidence
+ok 114 - recency lowers old evidence
+# Subtest: repeated same-day attempts saturate instead of inflating mastery
+ok 115 - repeated same-day attempts saturate instead of inflating mastery
+# Subtest: 19 HTTP: faculty POST persists a learning resource, student concept detail shows it, unsafe URL rejected, CSRF enforced
+ok 116 - 19 HTTP: faculty POST persists a learning resource, student concept detail shows it, unsafe URL rejected, CSRF enforced
+# Subtest: 19 REAL DB: faculty resource persistence, student concept association, safe URL, empty state
+ok 117 - 19 REAL DB: faculty resource persistence, student concept association, safe URL, empty state
+# Subtest: LLM stage stays disabled by default and makes no network call
+ok 118 - LLM stage stays disabled by default and makes no network call
+# Subtest: valid strict JSON is parsed and aliases resolve only to private local concept IDs
+ok 119 - valid strict JSON is parsed and aliases resolve only to private local concept IDs
+# Subtest: hallucinated concept aliases and invalid enums reject the whole plan
+ok 120 - hallucinated concept aliases and invalid enums reject the whole plan
+# Subtest: provider timeout is propagated for orchestrator rule-based fallback
+ok 121 - provider timeout is propagated for orchestrator rule-based fallback
+# Subtest: a FAKE API key (provider answers 401) makes the stage fail, so the orchestrator falls back to rule-based
+ok 122 - a FAKE API key (provider answers 401) makes the stage fail, so the orchestrator falls back to rule-based
+# Subtest: deleting a lecture removes its marks, says how many, and recomputes those twins
+ok 123 - deleting a lecture removes its marks, says how many, and recomputes those twins
+# Subtest: a graded assignment cannot be deleted; max marks cannot drop below a given mark
+ok 124 - a graded assignment cannot be deleted; max marks cannot drop below a given mark
+# Subtest: a new due date re-labels ungraded hand-ins as on time or late (India time)
+ok 125 - a new due date re-labels ungraded hand-ins as on time or late (India time)
+# Subtest: course codes stay unique; removing a student keeps their records and recomputes the twin
+ok 126 - course codes stay unique; removing a student keeps their records and recomputes the twin
+# Subtest: ML client retries transient HTTP failures up to three times
+ok 127 - ML client retries transient HTTP failures up to three times
+# Subtest: ML client throws the last error after the initial call and three retries
+ok 128 - ML client throws the last error after the initial call and three retries
+# Subtest: knowledge-gap evaluation: flags that point at real weaknesses are detected as useful
+ok 129 - knowledge-gap evaluation: flags that point at real weaknesses are detected as useful
+# Subtest: knowledge-gap evaluation: answers before any run, or beyond the horizon, are not counted; small data says so
+ok 130 - knowledge-gap evaluation: answers before any run, or beyond the horizon, are not counted; small data says so
+# Subtest: export: OULAD tables with the right types, days from course start, and only students with a result
+ok 131 - export: OULAD tables with the right types, days from course start, and only students with a result
+# Subtest: export round trip: the Python training code reads the exported files and builds training rows
+ok 132 - export round trip: the Python training code reads the exported files and builds training rows
+# [ORCHESTRATOR] LLM action-plan generation failed; using rule-based recommendations. { studentId: 's1', reason: 'The operation timed out' }
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 's1',
+#   event: 'weekly_review',
+#   agentErrors: [
+#     {
+#       agent: 'learning',
+#       message: 'ML service returned a fallback prediction'
+#     }
+#   ]
+# }
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 's1',
+#   event: 'weekly_review',
+#   agentErrors: [
+#     {
+#       agent: 'learning',
+#       message: 'ML service returned a fallback prediction'
+#     }
+#   ]
+# }
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 's1',
+#   event: 'weekly_review',
+#   agentErrors: [
+#     {
+#       agent: 'learning',
+#       message: 'ML service returned a fallback prediction'
+#     },
+#     { agent: 'attendance', message: 'ML service unreachable' },
+#     { agent: 'knowledge', message: 'graph query failed' }
+#   ]
+# }
+# [ORCHESTRATOR] LLM action-plan generation failed; using rule-based recommendations. { studentId: 's1', reason: 'missing_api_key' }
+# [ORCHESTRATOR] LLM action-plan generation failed; using rule-based recommendations. { studentId: 's1', reason: 'The operation timed out' }
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 's1',
+#   event: 'weekly_review',
+#   agentErrors: [ { agent: 'attendance', message: 'ML service unreachable' } ]
+# }
+# Subtest: happy path: persists once, records real values only, writes the idempotency marker
+ok 133 - happy path: persists once, records real values only, writes the idempotency marker
+# Subtest: valid LLM plan creates AI study tasks and task-based recommendations transactionally
+ok 134 - valid LLM plan creates AI study tasks and task-based recommendations transactionally
+# Subtest: LLM timeout falls back to rule-based recommendations and logs degraded status without crashing
+ok 135 - LLM timeout falls back to rule-based recommendations and logs degraded status without crashing
+# Subtest: DEGRADED: an agent failure is reported and NOTHING is persisted (no risk row, alerts, recs, marker)
+ok 136 - DEGRADED: an agent failure is reported and NOTHING is persisted (no risk row, alerts, recs, marker)
+# Subtest: a degraded run is NOT cached: a retry re-runs and then completes normally
+ok 137 - a degraded run is NOT cached: a retry re-runs and then completes normally
+# Subtest: all agents failing: reported honestly, empty results, no "continue your routine" message
+ok 138 - all agents failing: reported honestly, empty results, no "continue your routine" message
+# Subtest: replay: a completed marker for this hour short-circuits and is flagged, agents do not run
+ok 139 - replay: a completed marker for this hour short-circuits and is flagged, agents do not run
+# Subtest: attendance_marked runs only the attendance agent: no learning input means null GPA, not 3.65
+ok 140 - attendance_marked runs only the attendance agent: no learning input means null GPA, not 3.65
+# Subtest: recommendation confidence is the real maximum, with no 0.7 floor
+ok 141 - recommendation confidence is the real maximum, with no 0.7 floor
+# Subtest: two independent flags escalate to faculty and persist an intervention
+ok 142 - two independent flags escalate to faculty and persist an intervention
+# Subtest: data-triggered runs are keyed on the change, not the hour (two lectures in one hour both run)
+ok 143 - data-triggered runs are keyed on the change, not the hour (two lectures in one hour both run)
+# Subtest: without a source key the hourly guard is unchanged
+ok 144 - without a source key the hourly guard is unchanged
+# Subtest: a student with no scored work skips the learning model; the other agents still update the twin
+ok 145 - a student with no scored work skips the learning model; the other agents still update the twin
+# Subtest: LLM switched on but unavailable: the run is still saved, `degraded` stays unset, the fallback is reported in `llm`
+ok 146 - LLM switched on but unavailable: the run is still saved, `degraded` stays unset, the fallback is reported in `llm`
+# Subtest: LLM step fails (e.g. a fake or expired API key): no crash, review saved, rule-based fallback logged with degraded: true
+ok 147 - LLM step fails (e.g. a fake or expired API key): no crash, review saved, rule-based fallback logged with degraded: true
+# Subtest: twin history: a completed run writes all 8 dimensions to the twin and one matching snapshot
+ok 148 - twin history: a completed run writes all 8 dimensions to the twin and one matching snapshot
+# Subtest: twin history: a degraded run (nothing saved) writes no snapshot
+ok 149 - twin history: a degraded run (nothing saved) writes no snapshot
+# Subtest: twin snapshot failure rolls back the completed run
+ok 150 - twin snapshot failure rolls back the completed run
+# Subtest: rule-based recommendations name the weak concept and say why; attendance advice carries the agent reasoning
+ok 151 - rule-based recommendations name the weak concept and say why; attendance advice carries the agent reasoning
+# Subtest: no SMTP in development: not delivered, link printed to the console
+ok 152 - no SMTP in development: not delivered, link printed to the console
+# Subtest: no SMTP in production: never logs the link
+ok 153 - no SMTP in production: never logs the link
+# Subtest: SMTP configured: sends one email with from, to, subject and the link
+ok 154 - SMTP configured: sends one email with from, to, subject and the link
+# Subtest: SMTP failure: reported as not delivered, never thrown
+ok 155 - SMTP failure: reported as not delivered, never thrown
+# Subtest: link origin comes from APP_URL, never the request Host (reset poisoning)
+ok 156 - link origin comes from APP_URL, never the request Host (reset poisoning)
+# Subtest: smtpConfigFromEnv requires host and sender; default port 587
+ok 157 - smtpConfigFromEnv requires host and sender; default port 587
+# Subtest: generatePassword: always strong, never repeats
+ok 158 - generatePassword: always strong, never repeats
+# Subtest: planRotation: selects exactly the accounts on a published default
+ok 159 - planRotation: selects exactly the accounts on a published default
+# Subtest: toCsv: header plus one escaped row per account
+ok 160 - toCsv: header plus one escaped row per account
+# Subtest: new learners start at Beginner
+ok 161 - new learners start at Beginner
+# Subtest: 0.69 does not unlock Intermediate
+ok 162 - 0.69 does not unlock Intermediate
+# Subtest: exactly 0.70 unlocks Intermediate
+ok 163 - exactly 0.70 unlocks Intermediate
+# Subtest: Advanced requires both prior tiers
+ok 164 - Advanced requires both prior tiers
+# Subtest: all tiers at 70% counts as mastered
+ok 165 - all tiers at 70% counts as mastered
+# Subtest: prerequisite checks highest attempted tier
+ok 166 - prerequisite checks highest attempted tier
+# Subtest: prerequisite has no mastery before first attempt
+ok 167 - prerequisite has no mastery before first attempt
+# Subtest: extracts a source-backed natural-language prerequisite
+ok 168 - extracts a source-backed natural-language prerequisite
+# Subtest: recognizes reverse order and avoids mere ordering or hierarchy
+ok 169 - recognizes reverse order and avoids mere ordering or hierarchy
+# Subtest: skips unrecognized and already-confirmed dependencies
+ok 170 - skips unrecognized and already-confirmed dependencies
+# Subtest: every concept used by the seeded quizzes has a real question for each of the 3 quizzes
+ok 171 - every concept used by the seeded quizzes has a real question for each of the 3 quizzes
+# Subtest: as served, the correct answer appears in every position, not always first (no "always A")
+ok 172 - as served, the correct answer appears in every position, not always first (no "always A")
+# Subtest: placeholder detection matches only the old seeded pattern
+ok 173 - placeholder detection matches only the old seeded pattern
+# Subtest: dedup hash is invariant to option order and casing
+ok 174 - dedup hash is invariant to option order and casing
+# Subtest: different prompts hash differently
+ok 175 - different prompts hash differently
+# Subtest: student/topic/tier scoping changes database dedup key
+ok 176 - student/topic/tier scoping changes database dedup key
+# Subtest: B5 REAL DB: quiz result returns the actual before/after concept states, mastery/confidence deltas and evidence change
+ok 177 - B5 REAL DB: quiz result returns the actual before/after concept states, mastery/confidence deltas and evidence change
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 'cmxdaz3kz0005577dh7n5o5rg',
+#   event: 'quiz_attempted',
+#   agentErrors: [ { agent: 'learning', message: 'fetch failed' } ]
+# }
+# [TWIN_SYNC] quiz_attempted for student cmxdaz3kz0005577dh7n5o5rg: degraded (learning: fetch failed)
+# [ORCHESTRATOR] Degraded run - nothing was persisted. {
+#   studentId: 'cmxdaz3kz0005577dh7n5o5rg',
+#   event: 'quiz_attempted',
+#   agentErrors: [ { agent: 'learning', message: 'fetch failed' } ]
+# }
+# [TWIN_SYNC] quiz_attempted for student cmxdaz3kz0005577dh7n5o5rg: degraded (learning: fetch failed)
+# Subtest: availability: closed, not open yet, attempts used up, or open
+ok 178 - availability: closed, not open yet, attempts used up, or open
+# Subtest: start token: genuine only for the same quiz and student; tampering fails
+ok 179 - start token: genuine only for the same quiz and student; tampering fails
+# Subtest: time limit: duration plus a 60 s grace, no more
+ok 180 - time limit: duration plus a 60 s grace, no more
+# (node:13865) ExperimentalWarning: The MockTimers API is an experimental feature and might change at any time
+# (Use `node --trace-warnings ...` to show where the warning was created)
+# Subtest: default limit is unchanged: 5 allowed, the 6th blocked for the 15-minute window
+ok 181 - default limit is unchanged: 5 allowed, the 6th blocked for the 15-minute window
+# Subtest: a blocked key stays blocked until the window passes, then is allowed again
+ok 182 - a blocked key stays blocked until the window passes, then is allowed again
+# Subtest: per-call options: a custom max and window apply, and keys are independent
+ok 183 - per-call options: a custom max and window apply, and keys are independent
+# Subtest: resetRateLimit clears a key immediately
+ok 184 - resetRateLimit clears a key immediately
+# Subtest: EVICTION: thousands of distinct keys do not accumulate once their windows have passed
+ok 185 - EVICTION: thousands of distinct keys do not accumulate once their windows have passed
+# Subtest: EVICTION keeps keys that are still blocked
+ok 186 - EVICTION keeps keys that are still blocked
+# Subtest: 18 recommendation persistence always records a non-empty explanation
+ok 187 - 18 recommendation persistence always records a non-empty explanation
+# Subtest: 18b a prerequisite-gap learning path carries concept titles, never database ids
+ok 188 - 18b a prerequisite-gap learning path carries concept titles, never database ids
+# Subtest: interpolate: linear between points, clamped at the ends
+ok 189 - interpolate: linear between points, clamped at the ends
+# Subtest: data-driven: learning risk comes from the predicted mark, and a higher mark never means higher risk
+ok 190 - data-driven: learning risk comes from the predicted mark, and a higher mark never means higher risk
+# Subtest: data-driven cut-offs are used for the level; hand-set when no config
+ok 191 - data-driven cut-offs are used for the level; hand-set when no config
+# Subtest: config validation rejects malformed files
+ok 192 - config validation rejects malformed files
+# Subtest: loader: reads the file when present, falls back to hand-set when missing or broken
+ok 193 - loader: reads the file when present, falls back to hand-set when missing or broken
+# Subtest: REGRESSION: with all three agents present the score is identical to the original formula
+ok 194 - REGRESSION: with all three agents present the score is identical to the original formula
+# Subtest: risk level cutoffs are unchanged (25 / 45 / 70)
+ok 195 - risk level cutoffs are unchanged (25 / 45 / 70)
+# Subtest: no learning result: component excluded and weights renormalized, no invented 0.15, GPA is null
+ok 196 - no learning result: component excluded and weights renormalized, no invented 0.15, GPA is null
+# Subtest: attendance agent absent: uses the stored twin score and says so
+ok 197 - attendance agent absent: uses the stored twin score and says so
+# Subtest: knowledge agent absent: uses the stored twin score, and knowledgeGapScore is null (was 35)
+ok 198 - knowledge agent absent: uses the stored twin score, and knowledgeGapScore is null (was 35)
+# Subtest: confidence is the real mean of agent confidences, and there is no 0.85 fallback
+ok 199 - confidence is the real mean of agent confidences, and there is no 0.85 fallback
+# Subtest: exam score → GPA: clamped, and a score of 0 still yields a GPA (old code treated 0 as "missing")
+ok 200 - exam score → GPA: clamped, and a score of 0 still yields a GPA (old code treated 0 as "missing")
+# Subtest: non-finite stored twin values never produce NaN
+ok 201 - non-finite stored twin values never produce NaN
+# [PASSWORD_RESET] SMTP not configured; reset link (dev only, not emailed): http://localhost:3000/reset-password?token=7JTWnwfHOQG1JlHB5xOMVGwObCupDazKIMt5EHw4KK0
+# Subtest: forgot-password: known and unknown emails get IDENTICAL responses (no account enumeration)
+ok 202 - forgot-password: known and unknown emails get IDENTICAL responses (no account enumeration)
+# Subtest: forgot-password: stores only a HASH of the token, 1-hour expiry, audit row; unknown email stores nothing
+ok 203 - forgot-password: stores only a HASH of the token, 1-hour expiry, audit row; unknown email stores nothing
+# Subtest: forgot-password: rate limited after 5 requests for the same email, even from different IPs
+ok 204 - forgot-password: rate limited after 5 requests for the same email, even from different IPs
+# Subtest: reset-password: full flow. The password really changes, the token is single-use, sessions are cleared
+ok 205 - reset-password: full flow. The password really changes, the token is single-use, sessions are cleared
+# Subtest: reset-password: expired and unknown tokens get the same generic error (indistinguishable)
+ok 206 - reset-password: expired and unknown tokens get the same generic error (indistinguishable)
+# Subtest: DELETE course: 404 when not yours; 409 and NOTHING deleted when it holds data; deleted only when empty
+ok 207 - DELETE course: 404 when not yours; 409 and NOTHING deleted when it holds data; deleted only when empty
+# Subtest: each single kind of data is enough to block deletion
+ok 208 - each single kind of data is enough to block deletion
+# Subtest: enroll: roll number wins; duplicate names are refused (409); unique name works; unknown 404; repeat is idempotent
+ok 209 - enroll: roll number wins; duplicate names are refused (409); unique name works; unknown 404; repeat is idempotent
+# Subtest: course detail: students with no data come back as null, not invented 75 / 85 / LOW / 25
+ok 210 - course detail: students with no data come back as null, not invented 75 / 85 / LOW / 25
+# Subtest: safeExternalUrl accepts http and https links
+ok 211 - safeExternalUrl accepts http and https links
+# Subtest: safeExternalUrl rejects executable and credential URLs
+ok 212 - safeExternalUrl rejects executable and credential URLs
+# Subtest: escapeHtml encodes script and attribute injection payloads
+ok 213 - escapeHtml encodes script and attribute injection payloads
+# Subtest: valid signature + live session row -> accepted
+ok 214 - valid signature + live session row -> accepted
+# Subtest: LOGOUT revokes: the same cookie is refused once its row is deleted (as the logout route does)
+ok 215 - LOGOUT revokes: the same cookie is refused once its row is deleted (as the logout route does)
+# Subtest: PASSWORD RESET revokes: rows deleted by userId make the old cookie useless
+ok 216 - PASSWORD RESET revokes: rows deleted by userId make the old cookie useless
+# Subtest: an expired session row is refused even though the JWT itself is still valid
+ok 217 - an expired session row is refused even though the JWT itself is still valid
+# Subtest: a row belonging to a different token never validates this cookie
+ok 218 - a row belonging to a different token never validates this cookie
+# Subtest: no cookie, garbage, and a tampered signature are all refused WITHOUT touching the database
+ok 219 - no cookie, garbage, and a tampered signature are all refused WITHOUT touching the database
+# [STUDENT_SIGNUP_ROSTER_CONFIG_ERROR] Error: STUDENT_ROSTER_JSON is not configured
+#     at loadStudentRoster (/home/claude/src0/aidigitaltwin-main/src/lib/auth/student-roster.ts:28:32)
+#     at Object.POST (/home/claude/src0/aidigitaltwin-main/src/app/api/auth/signup/student/route.ts:42:16)
+#     at async TestContext.<anonymous> (/home/claude/src0/aidigitaltwin-main/tests/signup-hardening.test.ts:59:25)
+#     at async Test.run (node:internal/test_runner/test:1054:7)
+#     at async Test.processPendingSubtests (node:internal/test_runner/test:744:7)
+# Subtest: weak passwords are rejected by BOTH signup schemas, and the message says what is missing
+ok 220 - weak passwords are rejected by BOTH signup schemas, and the message says what is missing
+# Subtest: a strong password is accepted by both schemas
+ok 221 - a strong password is accepted by both schemas
+# Subtest: mismatched confirmation is still rejected
+ok 222 - mismatched confirmation is still rejected
+# Subtest: student signup: the route rejects a weak password with a 400 that names the missing rules
+ok 223 - student signup: the route rejects a weak password with a 400 that names the missing rules
+# Subtest: student signup rejects roster mismatches and missing roster configuration before database access
+ok 224 - student signup rejects roster mismatches and missing roster configuration before database access
+# Subtest: signup is rate limited per IP: 20 allowed, then 429, and other IPs are unaffected
+ok 225 - signup is rate limited per IP: 20 allowed, then 429, and other IPs are unaffected
+# Subtest: roster parsing normalizes roll numbers and validates DOB values
+ok 226 - roster parsing normalizes roll numbers and validates DOB values
+# Subtest: roster rejects duplicate roll numbers after normalization
+ok 227 - roster rejects duplicate roll numbers after normalization
+# Subtest: eligibility requires both the normalized roll number and exact DOB
+ok 228 - eligibility requires both the normalized roll number and exact DOB
+# Subtest: loading roster fails explicitly when it is missing, empty, or malformed
+ok 229 - loading roster fails explicitly when it is missing, empty, or malformed
+# Subtest: task size follows how weak the concept is (no fixed 30 minutes)
+ok 230 - task size follows how weak the concept is (no fixed 30 minutes)
+# Subtest: tasks are spread over the next 7 days, least busy day first
+ok 231 - tasks are spread over the next 7 days, least busy day first
+# Subtest: completed study tasks raise engagement; tasks not yet due do not count
+ok 232 - completed study tasks raise engagement; tasks not yet due do not count
+# Subtest: year and semester come from the roll number and the date, not a fixed "year 2, semester 4"
+ok 233 - year and semester come from the roll number and the date, not a fixed "year 2, semester 4"
+# Subtest: course-scoped fuzzy matching reuses close concept names
+ok 234 - course-scoped fuzzy matching reuses close concept names
+# Subtest: 08 REAL DB: v2 preserves matched student mastery and ORPHANs removed nodes without deletion
+ok 235 - 08 REAL DB: v2 preserves matched student mastery and ORPHANs removed nodes without deletion
+# Subtest: 08-U REAL DB: uploading v1 then v2 through POST /api/student/syllabus/upload preserves mastery and ORPHANs removed concepts
+ok 236 - 08-U REAL DB: uploading v1 then v2 through POST /api/student/syllabus/upload preserves mastery and ORPHANs removed concepts
+# Subtest: mastery: the first assessment sets the score; later ones move it with decreasing weight
+ok 237 - mastery: the first assessment sets the score; later ones move it with decreasing weight
+# Subtest: mastery: observed scores are clamped to 0-100 and computed per concept
+ok 238 - mastery: observed scores are clamped to 0-100 and computed per concept
+# Subtest: class insight: averages only real data; unassessed students are counted, not invented
+ok 239 - class insight: averages only real data; unassessed students are counted, not invented
+# Subtest: class insight: an empty course gives nulls, not zeros
+ok 240 - class insight: an empty course gives nulls, not zeros
+# Subtest: csv: quotes, escaped quotes, CRLF, BOM, blank lines and header normalisation
+ok 241 - csv: quotes, escaped quotes, CRLF, BOM, blank lines and header normalisation
+# Subtest: import helpers: statuses accept full names and P/A/L/E; dates must be real YYYY-MM-DD
+ok 242 - import helpers: statuses accept full names and P/A/L/E; dates must be real YYYY-MM-DD
+# Subtest: quiz grading: case and spacing do not matter; blanks are wrong; unknown questions rejected
+ok 243 - quiz grading: case and spacing do not matter; blanks are wrong; unknown questions rejected
+# Subtest: question display: new {prompt, choices} and old bare-array options both render
+ok 244 - question display: new {prompt, choices} and old bare-array options both render
+# Subtest: sync: one run per student and event; several changes share one combined key
+ok 245 - sync: one run per student and event; several changes share one combined key
+# Subtest: sync: reports each outcome, isolates failures, refreshes every affected course
+ok 246 - sync: reports each outcome, isolates failures, refreshes every affected course
+# Subtest: no data behind a dimension: null (the twin keeps its previous value), never an invented number
+ok 247 - no data behind a dimension: null (the twin keeps its previous value), never an invented number
+# Subtest: engagement: weighted attendance, hand-in rate and quiz participation; missing parts re-weighted; excused ignored
+ok 248 - engagement: weighted attendance, hand-in rate and quiz participation; missing parts re-weighted; excused ignored
+# Subtest: behaviour: late and missed work lower it; either part alone still counts
+ok 249 - behaviour: late and missed work lower it; either part alone still counts
+# Subtest: skills: share of assessed concepts at >= 70% mastery; unassessed concepts ignored
+ok 250 - skills: share of assessed concepts at >= 70% mastery; unassessed concepts ignored
+# Subtest: learning velocity: 0.5 steady, rises with gains, clamped to 0..1
+ok 251 - learning velocity: 0.5 steady, rises with gains, clamped to 0..1
+# Subtest: attendance: saves only changes, rejects students outside the course, returns one task per change
+ok 252 - attendance: saves only changes, rejects students outside the course, returns one task per change
+# Subtest: grades: bounds-checked, update mastery for the assessed concepts, unchanged grades skipped
+ok 253 - grades: bounds-checked, update mastery for the assessed concepts, unchanged grades skipped
+# Subtest: quiz attempt: graded on the server, responses stored, mastery per concept, not for outsiders
+ok 254 - quiz attempt: graded on the server, responses stored, mastery per concept, not for outsiders
+# Subtest: submission: on time vs late, and refused once graded
+ok 255 - submission: on time vs late, and refused once graded
+# Subtest: import: any bad row means nothing is saved, and every problem is reported with its row
+ok 256 - import: any bad row means nothing is saved, and every problem is reported with its row
+# Subtest: import: attendance uses the existing lecture for a date, creates one for a new date
+ok 257 - import: attendance uses the existing lecture for a date, creates one for a new date
+# Subtest: import: grades by assignment title; marks validated against that assignment
+ok 258 - import: grades by assignment title; marks validated against that assignment
+# Subtest: END TO END: recording absences updates the twin, risk and alerts with no button press
+ok 259 - END TO END: recording absences updates the twin, risk and alerts with no button press
+# Subtest: END TO END: a quiz attempt updates mastery and the knowledge side of the twin
+ok 260 - END TO END: a quiz attempt updates mastery and the knowledge side of the twin
+# Subtest: submission must contain work; links must be http(s)
+ok 261 - submission must contain work; links must be http(s)
+# Subtest: attendance PUT: owner saves and twin updates are queued for exactly the changed students
+ok 262 - attendance PUT: owner saves and twin updates are queued for exactly the changed students
+# Subtest: attendance PUT: another faculty member gets 404 and nothing is written; no session gets 401
+ok 263 - attendance PUT: another faculty member gets 404 and nothing is written; no session gets 401
+# Subtest: attendance PUT: invalid body is a 400, a student from another course is a 400
+ok 264 - attendance PUT: invalid body is a 400, a student from another course is a 400
+# Subtest: grades PUT: marks above the maximum are refused with 400
+ok 265 - grades PUT: marks above the maximum are refused with 400
+# Subtest: student quiz GET: enrolled student sees questions WITHOUT correct answers; outsider gets 404
+ok 266 - student quiz GET: enrolled student sees questions WITHOUT correct answers; outsider gets 404
+# Subtest: quiz attempt POST: graded on the server and one twin update queued
+ok 267 - quiz attempt POST: graded on the server and one twin update queued
+# Subtest: student quiz GET: no session is 401 before any quiz lookup (no probing which quizzes exist)
+ok 268 - student quiz GET: no session is 401 before any quiz lookup (no probing which quizzes exist)
+# Subtest: quiz attempt POST is refused without a genuine start token, after the time limit, or past the attempt limit
+ok 269 - quiz attempt POST is refused without a genuine start token, after the time limit, or past the attempt limit
+# Subtest: applyScenario changes exactly the inputs it should, both models consistently
+ok 270 - applyScenario changes exactly the inputs it should, both models consistently
+# Subtest: what-if: better attendance and no missed work lowers predicted risk; nothing is saved
+ok 271 - what-if: better attendance and no missed work lowers predicted risk; nothing is saved
+# Subtest: what-if: faculty outside the student's courses get 404; bad input 400; ML down 503
+ok 272 - what-if: faculty outside the student's courses get 404; bad input 400; ML down 503
+# Subtest: history: oldest first, capped at 60; access checked; students only see their own
+ok 273 - history: oldest first, capped at 60; access checked; students only see their own
+# Subtest: SyllabusUploadRequestSchema accepts bounded PDF metadata and rejects invalid or extra fields
+ok 274 - SyllabusUploadRequestSchema accepts bounded PDF metadata and rejects invalid or extra fields
+# Subtest: SyllabusParseResultSchema validates module/topic bounds, indices, and strict nested objects
+ok 275 - SyllabusParseResultSchema validates module/topic bounds, indices, and strict nested objects
+# Subtest: SyllabusTopicSelectionSchema validates bounded IDs and rejects missing and unknown fields
+ok 276 - SyllabusTopicSelectionSchema validates bounded IDs and rejects missing and unknown fields
+# Subtest: QuizGenerationRequestSchema applies defaults and rejects invalid bounds and unknown fields
+ok 277 - QuizGenerationRequestSchema applies defaults and rejects invalid bounds and unknown fields
+# Subtest: QuizGenerationOutputSchema accepts all variants and rejects unknown top-level fields
+ok 278 - QuizGenerationOutputSchema accepts all variants and rejects unknown top-level fields
+# Subtest: MCQ output requires options and a correct answer from those options
+ok 279 - MCQ output requires options and a correct answer from those options
+# Subtest: true_false output is lowercase-only and does not accept options
+ok 280 - true_false output is lowercase-only and does not accept options
+# Subtest: StudyPlanStepSchema and StudyPlanOutputSchema enforce references, bounds, defaults, and strict objects
+ok 281 - StudyPlanStepSchema and StudyPlanOutputSchema enforce references, bounds, defaults, and strict objects
+# Subtest: InternalPersistencePayloadSchema validates every operation and rejects extra fields
+ok 282 - InternalPersistencePayloadSchema validates every operation and rejects extra fields
+# Subtest: InternalServiceTokenHeaderSchema requires a 32-character token and rejects extra keys
+ok 283 - InternalServiceTokenHeaderSchema requires a 32-character token and rejects extra keys
+# Subtest: assertInternalServiceToken accepts a matching token and rejects missing or mismatched tokens without disclosure
+ok 284 - assertInternalServiceToken accepts a matching token and rejects missing or mismatched tokens without disclosure
+# Subtest: assertInternalServiceToken reports configuration errors only after a header is present
+ok 285 - assertInternalServiceToken reports configuration errors only after a header is present
+# Subtest: assertInternalServiceToken safely rejects unequal token lengths and compares equal-length values
+ok 286 - assertInternalServiceToken safely rejects unequal token lengths and compares equal-length values
+# tests 288
+# suites 0
+# pass 288
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 75661.32232

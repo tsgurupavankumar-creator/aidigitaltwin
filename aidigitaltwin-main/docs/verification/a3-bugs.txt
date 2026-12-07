@@ -1,0 +1,4 @@
+# A3 evidence — 2026-12-07T12:42:14Z
+1) Lineage: original projection → after a v2 upload, the next answer reset evidenceCount from 3 (+1) to 1 (expected 4, actual 1). Fixed: 4.
+2) Stable key: '  KEYS ' vs 'Keys' produced different keys (concept + subtree ORPHANED, mastery lost). Fixed by canonicalTitle().
+A4: without the carry-over fix, after a v2 upload the student's concept page lost the faculty resource (test step 7 failed); fixed: resource moved to the retained concept.

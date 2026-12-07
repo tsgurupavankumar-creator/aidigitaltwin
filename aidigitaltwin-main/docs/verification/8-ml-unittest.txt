@@ -1,0 +1,69 @@
+/home/claude/mlvenv/lib/python3.13/site-packages/sklearn/base.py:442: InconsistentVersionWarning: Trying to unpickle estimator IsotonicRegression from version 1.6.1 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:
+https://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations
+  warnings.warn(
+WARNING:ml-service:OPENAI_API_KEY missing: syllabus parser / LLM plan will degrade gracefully
+/home/claude/mlvenv/lib/python3.13/site-packages/langgraph/checkpoint/base/__init__.py:18: LangChainPendingDeprecationWarning: The default value of `allowed_objects` will change in a future version. Pass an explicit value (e.g., allowed_objects='messages' or allowed_objects='core') to suppress this warning.
+  from langgraph.checkpoint.serde.jsonplus import JsonPlusSerializer
+test_production_requires_signing_key (test_artifact_security.ArtifactSignatureTests.test_production_requires_signing_key) ... ok
+test_signed_artifact_loads_and_tampering_is_rejected (test_artifact_security.ArtifactSignatureTests.test_signed_artifact_loads_and_tampering_is_rejected) ... ok
+test_sign_then_verify_then_tamper (test_artifact_security.SignArtifactsScriptTests.test_sign_then_verify_then_tamper) ... signed   a.pkl -> a.pkl.hmac
+signed   b.pkl -> b.pkl.hmac
+OK       a.pkl
+OK       b.pkl
+OK       a.pkl
+FAILED   b.pkl: Invalid model artifact signature: b.pkl
+ML_ARTIFACT_SIGNING_KEY is not set; nothing to sign or verify.
+ok
+test_endpoint_returns_fallback_and_rejects_missing_token (test_recommendation_graph.RecommendationGraphTests.test_endpoint_returns_fallback_and_rejects_missing_token) ... INFO:httpx:HTTP Request: POST http://testserver/recommendation/choose "HTTP/1.1 401 Unauthorized"
+INFO:httpx:HTTP Request: POST http://testserver/recommendation/choose "HTTP/1.1 200 OK"
+ok
+test_graph_uses_explanation_bearing_deterministic_fallback (test_recommendation_graph.RecommendationGraphTests.test_graph_uses_explanation_bearing_deterministic_fallback) ... ok
+test_activity_after_cutoff_is_not_used (test_training.AttendanceFeatures.test_activity_after_cutoff_is_not_used) ... ok
+test_cutoff_is_deterministic_and_in_range (test_training.AttendanceFeatures.test_cutoff_is_deterministic_and_in_range) ... ok
+test_row_values (test_training.AttendanceFeatures.test_row_values) ... ok
+test_students_gone_before_cutoff_are_excluded (test_training.AttendanceFeatures.test_students_gone_before_cutoff_are_excluded) ... ok
+test_ranges_are_per_assessment_type (test_training.ContextFeatures.test_ranges_are_per_assessment_type) ... ok
+test_relative_to_class_presence_and_next_type (test_training.ContextFeatures.test_relative_to_class_presence_and_next_type) ... ok
+test_unknowns_are_nan_not_zero (test_training.ContextFeatures.test_unknowns_are_nan_not_zero) ... ok
+test_fixed_cutoff_week_applies_to_everyone (test_training.EarlyWarningFeatures.test_fixed_cutoff_week_applies_to_everyone) ... ok
+test_nothing_scored_yet_is_unknown_not_zero (test_training.EarlyWarningFeatures.test_nothing_scored_yet_is_unknown_not_zero) ... ok
+test_work_submitted_after_the_cutoff_is_not_known_yet (test_training.EarlyWarningFeatures.test_work_submitted_after_the_cutoff_is_not_known_yet) ... ok
+test_ai_vs_traditional_on_real_outcomes (test_training.EndToEnd.test_ai_vs_traditional_on_real_outcomes) ... ok
+test_artifacts_are_version_3_with_baselines (test_training.EndToEnd.test_artifacts_are_version_3_with_baselines) ... ok
+test_calibrator_is_saved_and_probabilities_are_calibrated (test_training.EndToEnd.test_calibrator_is_saved_and_probabilities_are_calibrated) ... ok
+test_model_cards_written_with_real_numbers (test_training.EndToEnd.test_model_cards_written_with_real_numbers) ... ok
+test_no_presentation_in_both_sets (test_training.EndToEnd.test_no_presentation_in_both_sets) ... ok
+test_per_assessment_type_results (test_training.EndToEnd.test_per_assessment_type_results) ... ok
+test_ranges_hold_on_held_out_course_runs (test_training.EndToEnd.test_ranges_hold_on_held_out_course_runs) ... ok
+test_report_has_model_and_baseline (test_training.EndToEnd.test_report_has_model_and_baseline) ... ok
+test_rerunning_evaluate_keeps_the_other_results (test_training.EndToEnd.test_rerunning_evaluate_keeps_the_other_results) ... ok
+test_risk_config_written_and_sane (test_training.EndToEnd.test_risk_config_written_and_sane) ... ok
+test_server_serves_the_new_models (test_training.EndToEnd.test_server_serves_the_new_models) ... WARNING:ml-service:OPENAI_API_KEY missing: syllabus parser / LLM plan will degrade gracefully
+INFO:httpx:HTTP Request: POST http://testserver/predict/learning "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/predict/attendance "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: GET http://testserver/health "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/predict/attendance "HTTP/1.1 200 OK"
+INFO:httpx:HTTP Request: POST http://testserver/predict/attendance "HTTP/1.1 200 OK"
+ok
+test_shipped_models_untouched (test_training.EndToEnd.test_shipped_models_untouched) ... ok
+test_threshold_is_chosen_on_validation_and_used_for_test_predictions (test_training.EndToEnd.test_threshold_is_chosen_on_validation_and_used_for_test_predictions) ... ok
+test_upper_bound_is_research_only (test_training.EndToEnd.test_upper_bound_is_research_only) ... ok
+test_days_since_previous (test_training.FairnessInputs.test_days_since_previous) ... ok
+test_fpr_gap (test_training.FairnessInputs.test_fpr_gap) ... ok
+test_presence_and_score_relative_to_class (test_training.FairnessInputs.test_presence_and_score_relative_to_class) ... ok
+test_reweighing_makes_group_and_outcome_independent (test_training.FairnessInputs.test_reweighing_makes_group_and_outcome_independent) ... ok
+test_changing_the_target_changes_no_feature (test_training.LearningFeatures.test_changing_the_target_changes_no_feature) ... ok
+test_missing_scores_are_ignored_not_zero (test_training.LearningFeatures.test_missing_scores_are_ignored_not_zero) ... ok
+test_one_row_per_student_presentation (test_training.LearningFeatures.test_one_row_per_student_presentation) ... ok
+test_single_assessment_is_unusable (test_training.LearningFeatures.test_single_assessment_is_unusable) ... ok
+test_target_never_enters_features (test_training.LearningFeatures.test_target_never_enters_features) ... ok
+test_late_and_missed_count_only_assignments_due_before_the_target (test_training.LearningHistoryFeatures.test_late_and_missed_count_only_assignments_due_before_the_target) ... ok
+test_one_row_per_assessment_each_seeing_only_earlier_work (test_training.NextAssessmentRows.test_one_row_per_assessment_each_seeing_only_earlier_work) ... ok
+test_prediction_range_and_coverage (test_training.NextAssessmentRows.test_prediction_range_and_coverage) ... ok
+test_falls_back_to_best_f1_when_target_unreachable (test_training.ThresholdRule.test_falls_back_to_best_f1_when_target_unreachable) ... ok
+test_highest_threshold_reaching_target_recall (test_training.ThresholdRule.test_highest_threshold_reaching_target_recall) ... ok
+
+----------------------------------------------------------------------
+Ran 43 tests in 34.573s
+
+OK

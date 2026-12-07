@@ -1,0 +1,4 @@
+# A2 race evidence — 2026-12-07T12:38:38Z
+Test: 20b REAL DB (3 inline drains + internal endpoint racing on the last retry)
+Original src/app/api/internal/events/drain/route.ts: 2 of 3 runs FAILED with 2 Alerts for one event (actual: 2)
+Fixed (shared conditional drain): 10/10 runs passed, exactly 1 Alert each time

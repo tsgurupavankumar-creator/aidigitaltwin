@@ -1,0 +1,60 @@
+├ ○ /faculty/courses                                                            2.04 kB         120 kB
+├ ƒ /faculty/courses/[courseId]                                                 5.28 kB         116 kB
+├ ƒ /faculty/courses/[courseId]/attendance                                      5.23 kB         111 kB
+├ ƒ /faculty/courses/[courseId]/concepts                                        4.98 kB         111 kB
+├ ƒ /faculty/courses/[courseId]/grades                                          5.76 kB         112 kB
+├ ƒ /faculty/courses/[courseId]/import                                          3.57 kB         109 kB
+├ ƒ /faculty/courses/[courseId]/prerequisites                                   2.15 kB         108 kB
+├ ƒ /faculty/courses/[courseId]/quizzes                                         5.43 kB         111 kB
+├ ƒ /faculty/courses/[courseId]/resources                                       3.23 kB         109 kB
+├ ƒ /faculty/courses/[courseId]/syllabus-coverage                               1.01 kB         107 kB
+├ ƒ /faculty/courses/[courseId]/topic-mastery                                   1.92 kB         108 kB
+├ ○ /faculty/interventions                                                      2.56 kB         112 kB
+├ ○ /faculty/knowledge-gaps                                                     2.45 kB         112 kB
+├ ○ /faculty/profile                                                            6.29 kB         119 kB
+├ ƒ /faculty/student/[id]                                                       2.39 kB         219 kB
+├ ○ /faculty/students                                                           3.17 kB         116 kB
+├ ○ /forgot-password                                                            2.46 kB         115 kB
+├ ○ /login                                                                      1.74 kB         143 kB
+├ ○ /login/faculty                                                              5.48 kB         154 kB
+├ ○ /login/student                                                               5.6 kB         154 kB
+├ ○ /no-network                                                                   183 B         106 kB
+├ ○ /reset-password                                                             3.99 kB         117 kB
+├ ○ /signup/faculty                                                              4.8 kB         153 kB
+├ ○ /signup/student                                                             4.62 kB         153 kB
+├ ○ /slow-network                                                                 183 B         106 kB
+├ ○ /student                                                                    5.58 kB         264 kB
+├ ○ /student/alerts                                                             2.56 kB         112 kB
+├ ○ /student/assignments                                                        3.68 kB         110 kB
+├ ○ /student/courses                                                            1.66 kB         119 kB
+├ ƒ /student/courses/[courseId]                                                 1.21 kB         107 kB
+├ ƒ /student/courses/[courseId]/concepts/[nodeId]                               3.97 kB         121 kB
+├ ƒ /student/courses/[courseId]/syllabus                                        3.18 kB         120 kB
+├ ƒ /student/courses/[courseId]/twin                                            3.63 kB         121 kB
+├ ○ /student/dashboard                                                          4.22 kB         121 kB
+├ ○ /student/diagnostic                                                          3.5 kB         121 kB
+├ ○ /student/digital-twin                                                       3.22 kB         112 kB
+├ ○ /student/knowledge-gaps                                                     2.72 kB         115 kB
+├ ○ /student/performance                                                        2.34 kB         256 kB
+├ ƒ /student/practice/[topicId]                                                 1.76 kB         108 kB
+├ ○ /student/profile                                                            6.88 kB         113 kB
+├ ○ /student/quizzes                                                            2.86 kB         144 kB
+├ ƒ /student/quizzes/[quizId]                                                   4.85 kB         111 kB
+├ ƒ /student/quizzes/[quizId]/result                                            4.46 kB         122 kB
+├ ○ /student/quizzes/new                                                        9.28 kB         148 kB
+├ ○ /student/recommendations                                                    4.36 kB         114 kB
+├ ○ /student/study-plan                                                         4.39 kB         143 kB
+├ ƒ /student/syllabus/[syllabusId]                                              1.85 kB         108 kB
+├ ƒ /student/tutor/[nodeId]                                                        4 kB         114 kB
+└ ○ /unknown-error                                                                183 B         106 kB
++ First Load JS shared by all                                                    102 kB
+  ├ chunks/1255-d8a1861c775d9bcc.js                                             46.3 kB
+  ├ chunks/4bd1b696-100b9d70ed4e49c1.js                                         54.2 kB
+  └ other shared chunks (total)                                                 1.98 kB
+
+
+ƒ Middleware                                                                    41.1 kB
+
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+

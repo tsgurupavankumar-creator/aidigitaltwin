@@ -1,0 +1,59 @@
+STUDENT: sign in as 24BCE2032 through the login form
+  ✓ signed in → /student
+B1 Dashboard
+  ✓ pinned "What should I do next?" card
+  ✓ reason code PREREQUISITE_GAP
+  ✓ explanation source shown
+  📸 01-dashboard.png
+B2 Syllabus tree
+  ✓ unit "Database Design"
+  ✓ unit "Transaction Management"
+  📸 02-syllabus-tree.png
+  ✓ toggled "Gaps only"
+  📸 03-syllabus-gaps-only.png
+B3 Concept detail: SQL (has faculty resources)
+  ✓ faculty resource listed
+  ✓ button "Start learning"
+  ✓ button "Take quiz"
+  ✓ button "Ask AI tutor"
+  📸 04-concept-sql.png
+B3 Concept detail: Recovery (no resources) → Request resources
+  ✓ explicit "Request resources" empty state
+  ✓ request confirmed by the server
+  📸 05-concept-recovery-requested.png
+  ✓ RESOURCE_REQUEST events in DB: 1
+State: insufficient evidence (Joins sub-topic, never assessed)
+  📸 06-concept-joins-insufficient-evidence.png
+B4 AI tutor: send a literal <script> payload
+  ✓ payload shown as literal text in the user bubble
+  ✓ script/img elements created from the message: 0; alert dialogs fired: 0
+  📸 07-tutor-xss-safe.png
+B3→quiz: "Take quiz" from SQL lists quizzes covering SQL
+  ✓ quizzes covering SQL are listed
+  📸 08-quiz-list-for-sql.png
+  DB before quiz (evidence counts): ER Model=2, Indexing=2, Normalization=2, SQL=4
+  answered 5 questions
+  ✓ result link after submission
+  📸 09-quiz-submitted.png
+  ✓ B5 before/after section
+  ✓ evidence-count change shown
+  📸 10-quiz-result-before-after.png
+  DB after quiz  (evidence counts): ER Model=3, Indexing=3, Normalization=3, SQL=5, Transactions=1
+B6 Twin graph after the quiz
+  ✓ concepts changed by the quiz are highlighted
+  📸 11-twin-graph.png
+Diagnostic (from dashboard link)
+  📸 12-diagnostic.png
+State: error (a course the student is not enrolled in)
+  📸 13-state-error.png
+State: loading (graph API delayed 4 s)
+  📸 14-state-loading.png
+FACULTY: sign in as FAC001 and add a resource for "Recovery"
+  ✓ faculty sees the open student request
+  ✓ resource added
+  📸 15-faculty-resources.png
+STUDENT: the new resource appears on Recovery
+  ✓ faculty-created resource visible to the student
+  📸 16-concept-recovery-after-faculty.png
+
+RESULT: walkthrough completed; page errors: none; dialogs: 0
